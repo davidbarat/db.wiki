@@ -11,7 +11,7 @@ FILES
 A lire :
 http://www.linux-france.org/prj/edu/archinet/systeme/ch13s03.html
 
-# ssh - Génération des clés privées et publiques
+### ssh - Génération des clés privées et publiques
 # Ces clés seront utilisées de manière transparente pour l'utilisateur à chaque commande utilisant le protocole ssh. Lors de la génération de ces clés, vous pouvez également rentrer un mot de passe (passphrase) pour protéger votre clé privée, cette passphrase vous sera alors demandée à chaque connexion. 
 # Les clés sont générées par la commande suivante. Trois questions vous sont posées. Nous vous conseillons de taper RETURN à la première. A la seconde et à la troisième, vous pouvez entrer votre passphrase qui protégera vos clés. 
 ssh-keygen -t rsa
