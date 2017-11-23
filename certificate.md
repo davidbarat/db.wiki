@@ -1,6 +1,6 @@
-cert="sfp-assurance.staging.echonet_2016.crt"
-cp /applis/cert/$cert .
-KDB=`ls *kdb`
+`cert="sfp-assurance.staging.echonet_2016.crt"`
+`cp /applis/cert/$cert .`
+`KDB=`ls *kdb``
 gsk7cmd -cert -add -file /applis/cert/Root.cer -db $KDB -pw assurance -label "certifroot"
 gsk7cmd -cert -add -file /applis/cert/Applications.cer -db $KDB -pw assurance -label "certifapplications"
 gsk7cmd -cert -receive -file $cert -db $KDB -pw assurance
