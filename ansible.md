@@ -1,4 +1,4 @@
-# Ansible
+Ansible
 
 https://www.ansible.com
 
