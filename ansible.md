@@ -18,7 +18,7 @@ ssh-keygen -t rsa
 # Deux fichiers : id_rsa et id_rsa.pub sont créés dans le repertoire .ssh de la machine locale. 
 # La clé publique doit ensuite être ajoutée dans le fichier authorized_keys du répertoire ~/.ssh de la machine distante.
 # Transfert du fichier contenant la clé publique sur la machine distante
-cat ~/.ssh/id_rsa.pub | ssh root@<HOSTNAME> "cat - >> ~/.ssh/authorized_keys"
+`cat ~/.ssh/id_rsa.pub | ssh root@<HOSTNAME> "cat - >> ~/.ssh/authorized_keys"`
 cat ~/.ssh/id_rsa.pub | ssh root@s00vl9966380 "cat - >> ~/.ssh/authorized_keys"
 cat ~/.ssh/id_rsa.pub | ssh root@s00vl9966393 "cat - >> ~/.ssh/authorized_keys"
 # Il faut le mot de passe root pour faire la manip :
