@@ -8,7 +8,7 @@ FILES
        /etc/ansible/ansible.cfg 	Config file, used if present
        ~/.ansible.cfg			User config file, overrides the default config if present
 
-# A lire :
+A lire :
 http://www.linux-france.org/prj/edu/archinet/systeme/ch13s03.html
 
 # ssh - Génération des clés privées et publiques
