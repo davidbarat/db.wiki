@@ -3,10 +3,10 @@
 https://www.ansible.com
 
 FILES
-       /etc/ansible/hosts 		Default inventory file
-       /usr/share/ansible/		Default module library
-       /etc/ansible/ansible.cfg 	Config file, used if present
-       ~/.ansible.cfg			User config file, overrides the default config if present
+       - /etc/ansible/hosts 		Default inventory file
+       - /usr/share/ansible/		Default module library
+       - /etc/ansible/ansible.cfg 	Config file, used if present
+       - ~/.ansible.cfg			User config file, overrides the default config if present
 
 # A lire :
 http://www.linux-france.org/prj/edu/archinet/systeme/ch13s03.html
