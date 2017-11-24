@@ -1,32 +1,35 @@
 https://www.ansible.com
 
 ## FILES :
-     
-  - /etc/ansible/hosts 		Default inventory file
-  - /usr/share/ansible/		Default module Library
-  - /etc/ansible/ansible.cfg 	Config file, used if present
-  - ~/.ansible.cfg		User config file, overrides the default config if present
-
+ ```    
+ /etc/ansible/hosts 		Default inventory file
+ /usr/share/ansible/		Default module Library
+ /etc/ansible/ansible.cfg 	Config file, used if present
+ ~/.ansible.cfg		User config file, overrides the default config if present
+```
 # A lire :
 http://www.linux-france.org/prj/edu/archinet/systeme/ch13s03.html
 
 ## ssh - Génération des clés privées et publiques
 Ces clés seront utilisées de manière transparente pour l'utilisateur à chaque commande utilisant le protocole ssh. Lors de la génération de ces clés, vous pouvez également rentrer un mot de passe (passphrase) pour protéger votre clé privée, cette passphrase vous sera alors demandée à chaque connexion. 
 Les clés sont générées par la commande suivante. Trois questions vous sont posées. Nous vous conseillons de taper RETURN à la première. A la seconde et à la troisième, vous pouvez entrer votre passphrase qui protégera vos clés. 
-- `ssh-keygen -t rsa`
-
+```
+ssh-keygen -t rsa
+```
 Deux fichiers : id_rsa et id_rsa.pub sont créés dans le repertoire .ssh de la machine locale. 
 La clé publique doit ensuite être ajoutée dans le fichier authorized_keys du répertoire ~/.ssh de la machine distante.
 Transfert du fichier contenant la clé publique sur la machine distante
-- `cat ~/.ssh/id_rsa.pub | ssh root@<HOSTNAME> "cat - >> ~/.ssh/authorized_keys"` 
-- `cat ~/.ssh/id_rsa.pub | ssh root@s00vl9966380 "cat - >> ~/.ssh/authorized_keys"` 
-- `cat ~/.ssh/id_rsa.pub | ssh root@s00vl9966393 "cat - >> ~/.ssh/authorized_keys"` 
-
+```
+cat ~/.ssh/id_rsa.pub | ssh root@<HOSTNAME> "cat - >> ~/.ssh/authorized_keys"
+cat ~/.ssh/id_rsa.pub | ssh root@s00vl9966380 "cat - >> ~/.ssh/authorized_keys" 
+cat ~/.ssh/id_rsa.pub | ssh root@s00vl9966393 "cat - >> ~/.ssh/authorized_keys" 
+```
 ATTENTION : pour que la clé soit prise en compte, seul votre login doit avoir les accès en écriture sur les répertoires $HOME et $HOME/.ssh ainsi que sur le fichier $HOME/.ssh/authorized_keys
-- `ls -ltrd $HOME $HOME/.ssh $HOME/.ssh/authorized_keys`
-- `chmod 600 $HOME $HOME/.ssh $HOME/.ssh/authorized_keys`
-- `ls -ltrd $HOME $HOME/.ssh $HOME/.ssh/authorized_keys`
-
+```
+ls -ltrd $HOME $HOME/.ssh $HOME/.ssh/authorized_keys
+chmod 600 $HOME $HOME/.ssh $HOME/.ssh/authorized_keys
+ls -ltrd $HOME $HOME/.ssh $HOME/.ssh/authorized_keys
+```
 Commandes de tests :
 - `vi /etc/ansible/hosts`
 - `ansible localhost -a "ls -ltr"`
