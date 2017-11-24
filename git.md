@@ -1,3 +1,4 @@
+```
 `git config --global http.sslVerify "false"`
 `git branch`
 `git push`
@@ -5,3 +6,4 @@
 `git diff template/tomcat-model/initJvmOptsToVal.sh`
 `git fetch`
 `git clone https://514286@cip-gitlab-assurance.is.echonet/AP06578/script.manage-sa-light.git`
+```
