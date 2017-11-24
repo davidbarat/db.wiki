@@ -31,17 +31,19 @@ chmod 600 $HOME $HOME/.ssh $HOME/.ssh/authorized_keys
 ls -ltrd $HOME $HOME/.ssh $HOME/.ssh/authorized_keys
 ```
 Commandes de tests :
-- `vi /etc/ansible/hosts`
-- `ansible localhost -a "ls -ltr"`
-- `ansible s00vl9966380 -a "ls -ltr"`
-- `ansible all -a "ls -ltr"`
-- `ansible webservers -a "ls -ltr"`
-- `ansible all -a "date"`
-- `ansible all --become-user=was -a "wasadmin listApp"`
-- `ansible all --become-user=was -a "find /apps -name wasadmin"`
-- `ansible all -a "su - was -c \"id ; echo toto\" "`
-- `ansible all -a "su - was -c \"wasadmin list\" "`
-- `ansible webservers -a "su - was -c \"wasadmin list\" "`
+```
+vi /etc/ansible/hosts`
+ansible localhost -a "ls -ltr"
+ansible s00vl9966380 -a "ls -ltr"
+ansible all -a "ls -ltr"
+ansible webservers -a "ls -ltr"
+ansible all -a "date"
+ansible all --become-user=was -a "wasadmin listApp"
+ansible all --become-user=was -a "find /apps -name wasadmin"
+ansible all -a "su - was -c \"id ; echo toto\" "
+ansible all -a "su - was -c \"wasadmin list\" "
+ansible webservers -a "su - was -c \"wasadmin list\" "
+```
 
 Statut NODEAGENT
 `ansible webservers -a "su - was -c \"ps -ef | grep -i nodeagent | grep -v grep\" "`
