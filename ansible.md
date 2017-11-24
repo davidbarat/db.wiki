@@ -11,121 +11,120 @@ FILES
 A lire :
 http://www.linux-france.org/prj/edu/archinet/systeme/ch13s03.html
 
-### ssh - Génération des clés privées et publiques
-# Ces clés seront utilisées de manière transparente pour l'utilisateur à chaque commande utilisant le protocole ssh. Lors de la génération de ces clés, vous pouvez également rentrer un mot de passe (passphrase) pour protéger votre clé privée, cette passphrase vous sera alors demandée à chaque connexion. 
-# Les clés sont générées par la commande suivante. Trois questions vous sont posées. Nous vous conseillons de taper RETURN à la première. A la seconde et à la troisième, vous pouvez entrer votre passphrase qui protégera vos clés. 
-ssh-keygen -t rsa
-# Deux fichiers : id_rsa et id_rsa.pub sont créés dans le repertoire .ssh de la machine locale. 
-# La clé publique doit ensuite être ajoutée dans le fichier authorized_keys du répertoire ~/.ssh de la machine distante.
-# Transfert du fichier contenant la clé publique sur la machine distante
+ssh - Génération des clés privées et publiques
+Ces clés seront utilisées de manière transparente pour l'utilisateur à chaque commande utilisant le protocole ssh. Lors de la génération de ces clés, vous pouvez également rentrer un mot de passe (passphrase) pour protéger votre clé privée, cette passphrase vous sera alors demandée à chaque connexion. 
+Les clés sont générées par la commande suivante. Trois questions vous sont posées. Nous vous conseillons de taper RETURN à la première. A la seconde et à la troisième, vous pouvez entrer votre passphrase qui protégera vos clés. 
+`ssh-keygen -t rsa`
+Deux fichiers : id_rsa et id_rsa.pub sont créés dans le repertoire .ssh de la machine locale. 
+La clé publique doit ensuite être ajoutée dans le fichier authorized_keys du répertoire ~/.ssh de la machine distante.
+Transfert du fichier contenant la clé publique sur la machine distante
 `cat ~/.ssh/id_rsa.pub | ssh root@<HOSTNAME> "cat - >> ~/.ssh/authorized_keys"`
-cat ~/.ssh/id_rsa.pub | ssh root@s00vl9966380 "cat - >> ~/.ssh/authorized_keys"
-cat ~/.ssh/id_rsa.pub | ssh root@s00vl9966393 "cat - >> ~/.ssh/authorized_keys"
-# Il faut le mot de passe root pour faire la manip :
-https://passwordvault.itp.echonet
-# ATTENTION : pour que la clé soit prise en compte, seul votre login doit avoir les accès en écriture sur les répertoires $HOME et $HOME/.ssh ainsi que sur le fichier $HOME/.ssh/authorized_keys.
-ls -ltrd $HOME $HOME/.ssh $HOME/.ssh/authorized_keys
-chmod 600 $HOME $HOME/.ssh $HOME/.ssh/authorized_keys
-ls -ltrd $HOME $HOME/.ssh $HOME/.ssh/authorized_keys
+`cat ~/.ssh/id_rsa.pub | ssh root@s00vl9966380 "cat - >> ~/.ssh/authorized_keys"`
+`cat ~/.ssh/id_rsa.pub | ssh root@s00vl9966393 "cat - >> ~/.ssh/authorized_keys"`
 
-# Commandes de tests :
-vi /etc/ansible/hosts
-ansible localhost -a "ls -ltr"
-ansible s00vl9966380 -a "ls -ltr"	
-ansible all -a "ls -ltr"
-ansible webservers -a "ls -ltr"
-ansible all -a "date"
-ansible all --become-user=was -a "wasadmin listApp"
-ansible all --become-user=was -a "find /apps -name wasadmin"
-ansible all -a "su - was -c \"id ; echo toto\" "
-ansible all -a "su - was -c \"wasadmin list\" "
-ansible webservers -a "su - was -c \"wasadmin list\" "
+ATTENTION : pour que la clé soit prise en compte, seul votre login doit avoir les accès en écriture sur les répertoires $HOME et $HOME/.ssh ainsi que sur le fichier $HOME/.ssh/authorized_keys
+`ls -ltrd $HOME $HOME/.ssh $HOME/.ssh/authorized_keys`
+`chmod 600 $HOME $HOME/.ssh $HOME/.ssh/authorized_keys`
+`ls -ltrd $HOME $HOME/.ssh $HOME/.ssh/authorized_keys`
 
-# Statut NODEAGENT
-ansible webservers -a "su - was -c \"ps -ef | grep -i nodeagent | grep -v grep\" "
-# Arrêt NODEAGENT
-ansible webservers -a "su - was -c \"wasadmin stopNode\" "
-# Démarrage NODEAGENT
-ansible webservers -a "su - was -c \"wasadmin startNode\" "
-# Statut DMGR
-ansible webservers -a "su - was -c \"ps -ef | grep -i dmgr | grep -v grep\" "
-# Arrêt DMGR
-ansible webservers -a "su - was -c \"dmgradmin stop\" "
-# Démarrage DMGR
-ansible webservers -a "su - was -c \"dmgradmin start\" "
+Commandes de tests :
+`vi /etc/ansible/hosts`
+`ansible localhost -a "ls -ltr"`
+`ansible s00vl9966380 -a "ls -ltr"`
+`ansible all -a "ls -ltr"`
+`ansible webservers -a "ls -ltr"`
+`ansible all -a "date"`
+`ansible all --become-user=was -a "wasadmin listApp"`
+`ansible all --become-user=was -a "find /apps -name wasadmin"`
+`ansible all -a "su - was -c \"id ; echo toto\" "`
+`ansible all -a "su - was -c \"wasadmin list\" "`
+`ansible webservers -a "su - was -c \"wasadmin list\" "`
 
-# Actions en parallèle
+Statut NODEAGENT
+`ansible webservers -a "su - was -c \"ps -ef | grep -i nodeagent | grep -v grep\" "`
+Arrêt NODEAGENT
+`ansible webservers -a "su - was -c \"wasadmin stopNode\" "`
+Démarrage NODEAGENT
+`ansible webservers -a "su - was -c \"wasadmin startNode\" "`
+Statut DMGR
+`ansible webservers -a "su - was -c \"ps -ef | grep -i dmgr | grep -v grep\" "`
+Arrêt DMGR
+`ansible webservers -a "su - was -c \"dmgradmin stop\" "`
+Démarrage DMGR
+`ansible webservers -a "su - was -c \"dmgradmin start\" "`
+
+- Actions en parallèle
 ansible webservers -a "su - was -c \"dmgradmin start\" " -f 20
 
-# http://docs.ansible.com/ansible/latest/intro_adhoc.html
-# Manipulation de fichiers
-# copy
+http://docs.ansible.com/ansible/latest/intro_adhoc.html
+- Manipulation de fichiers
+copy
 ansible webservers -m copy -a "src=/etc/hosts dest=/tmp/hosts" 
-# chmod / chown
+chmod / chown
 ansible webservers -a "ls -ltr /tmp/hosts"
 ansible webservers -m file -a "dest=/tmp/hosts mode=600 owner=was group=web"
 ansible webservers -a "ls -ltr /tmp/hosts"
-# mkdir
+- mkdir
 ansible webservers -m file -a "dest=/tmp/test/ansible mode=755 owner=was group=web state=directory"
 ansible webservers -a "ls -ltrd /tmp/test/ansible"
-# rm recursif
+- rm recursif
 ansible webservers -m file -a "dest=/tmp/test/ansible state=absent"
 ansible webservers -a "ls -ltrd /tmp/test/ansible"
 
-# Manipulation de package
-# Ensure a package is installed, but don’t update it:
+- Manipulation de package
+- Ensure a package is installed, but don’t update it:
 ansible webservers -m yum -a "name=acme state=present"
-# Ensure a package is installed to a specific version:
+- Ensure a package is installed to a specific version:
 ansible webservers -m yum -a "name=acme-1.5 state=present"
-# Ensure a package is at the latest version:
+- Ensure a package is at the latest version:
 ansible webservers -m yum -a "name=acme state=latest"
-# Ensure a package is not installed:
+- Ensure a package is not installed:
 ansible webservers -m yum -a "name=acme state=absent"
 
-# Manipulation de user / group
+- Manipulation de user / group
 ansible all -m user -a "name=foo password=<crypted password here>"
 ansible all -m user -a "name=foo state=absent"
 
-# Manipulation de source GIT
-# Deploy your webapp straight from git:
+- Manipulation de source GIT
+- Deploy your webapp straight from git:
 ansible webservers -m git -a "repo=git://foo.example.org/repo.git dest=/srv/myapp version=HEAD"
 
-# Manipulation de services
-# Ensure a service is started on all webservers:
-ansible webservers -m service -a "name=httpd state=started"
-# Alternatively, restart a service on all webservers:
-ansible webservers -m service -a "name=httpd state=restarted"
-# Ensure a service is stopped:
-ansible webservers -m service -a "name=httpd state=stopped"
+- Manipulation de services
+- Ensure a service is started on all webservers:
+`ansible webservers -m service -a "name=httpd state=started"`
+- Alternatively, restart a service on all webservers:
+`ansible webservers -m service -a "name=httpd state=restarted"`
+- Ensure a service is stopped:
+`ansible webservers -m service -a "name=httpd state=stopped"`
 
-# Lancer des commandes en background
-# Long running operations can be run in the background, and it is possible to check their status later. For example, to execute long_running_operation asynchronously in the background, with a timeout of 3600 seconds (-B), and without polling (-P):
-ansible all -B 3600 -P 0 -a "/usr/bin/long_running_operation --do-stuff"
-# If you do decide you want to check on the job status later, you can use the async_status module, passing it the job id that was returned when you ran the original job in the background:
+- Lancer des commandes en background
+- Long running operations can be run in the background, and it is possible to check their status later. For example, to execute long_running_operation asynchronously in the background, with a timeout of 3600 seconds (-B), and without polling (-P):
+`ansible all -B 3600 -P 0 -a "/usr/bin/long_running_operation --do-stuff"`
+- If you do decide you want to check on the job status later, you can use the async_status module, passing it the job id that was returned when you ran the original job in the background:
 ansible web1.example.com -m async_status -a "jid=488359678239.2844"
-# Polling is built-in and looks like this:
+- Polling is built-in and looks like this:
 ansible all -B 1800 -P 60 -a "/usr/bin/long_running_operation --do-stuff"
-# The above example says “run for 30 minutes max (-B 30*60=1800), poll for status (-P) every 60 seconds”.
+- The above example says “run for 30 minutes max (-B 30*60=1800), poll for status (-P) every 60 seconds”.
 
-# Check l'état d'un system
+- Check l'état d'un system
 ansible all -m setup
 
 
-# Exécution d'un script à distance et récupération du résultat - Exemple sur le Master = script /tmp/test.ksh
+Exécution d'un script à distance et récupération du résultat - Exemple sur le Master = script /tmp/test.ksh
 
-# 1° On le fait à la main, avec chaque commande Ansible :
-# On copie
-ansible webservers -m copy -a "src=/tmp/test.ksh dest=/apps/test.ksh"
-# On met les droits
-ansible webservers -m file -a "dest=/apps/test.ksh mode=700 owner=was group=web"
-# On exécute
-ansible webservers -a "su - was -c \"/apps/test.ksh\""
-# ansible webservers --become --become-method=su --become-user=was -a "ksh /apps/test.ksh"
-# On récupère la log
-ansible webservers -m fetch -a "src=/tmp/test.log dest=/tmp/ansible/{{ inventory_hostname }}_test.log flat=yes"
-# On supprime
-ansible webservers -m file -a "dest=/apps/test.ksh state=absent"
-ansible webservers -m file -a "dest=/tmp/test.log state=absent"
+1° On le fait à la main, avec chaque commande Ansible :
+On copie
+`ansible webservers -m copy -a "src=/tmp/test.ksh dest=/apps/test.ksh"`
+On met les droits
+`ansible webservers -m file -a "dest=/apps/test.ksh mode=700 owner=was group=web"`
+On exécute
+`ansible webservers -a "su - was -c \"/apps/test.ksh\""`
+`ansible webservers --become --become-method=su --become-user=was -a "ksh /apps/test.ksh"`
+On récupère la log
+`ansible webservers -m fetch -a "src=/tmp/test.log dest=/tmp/ansible/{{ inventory_hostname }}_test.log flat=yes"
+On supprime
+`ansible webservers -m file -a "dest=/apps/test.ksh state=absent"`
+`ansible webservers -m file -a "dest=/tmp/test.log state=absent"`
 
 # 2° On le fait dans un script Ansible, cela donne :
 vi /tmp/test_ansible.yml
