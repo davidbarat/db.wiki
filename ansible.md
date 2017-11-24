@@ -11,7 +11,7 @@ FILES
 # A lire :
 http://www.linux-france.org/prj/edu/archinet/systeme/ch13s03.html
 
-ssh - Génération des clés privées et publiques
+## ssh - Génération des clés privées et publiques
 Ces clés seront utilisées de manière transparente pour l'utilisateur à chaque commande utilisant le protocole ssh. Lors de la génération de ces clés, vous pouvez également rentrer un mot de passe (passphrase) pour protéger votre clé privée, cette passphrase vous sera alors demandée à chaque connexion. 
 Les clés sont générées par la commande suivante. Trois questions vous sont posées. Nous vous conseillons de taper RETURN à la première. A la seconde et à la troisième, vous pouvez entrer votre passphrase qui protégera vos clés. 
 - `ssh-keygen -t rsa`
@@ -24,22 +24,22 @@ Transfert du fichier contenant la clé publique sur la machine distante
 - `cat ~/.ssh/id_rsa.pub | ssh root@s00vl9966393 "cat - >> ~/.ssh/authorized_keys"` 
 
 ATTENTION : pour que la clé soit prise en compte, seul votre login doit avoir les accès en écriture sur les répertoires $HOME et $HOME/.ssh ainsi que sur le fichier $HOME/.ssh/authorized_keys
-`ls -ltrd $HOME $HOME/.ssh $HOME/.ssh/authorized_keys`
-`chmod 600 $HOME $HOME/.ssh $HOME/.ssh/authorized_keys`
-`ls -ltrd $HOME $HOME/.ssh $HOME/.ssh/authorized_keys`
+- `ls -ltrd $HOME $HOME/.ssh $HOME/.ssh/authorized_keys`
+- `chmod 600 $HOME $HOME/.ssh $HOME/.ssh/authorized_keys`
+- `ls -ltrd $HOME $HOME/.ssh $HOME/.ssh/authorized_keys`
 
 Commandes de tests :
-`vi /etc/ansible/hosts`
-`ansible localhost -a "ls -ltr"`
-`ansible s00vl9966380 -a "ls -ltr"`
-`ansible all -a "ls -ltr"`
-`ansible webservers -a "ls -ltr"`
-`ansible all -a "date"`
-`ansible all --become-user=was -a "wasadmin listApp"`
-`ansible all --become-user=was -a "find /apps -name wasadmin"`
-`ansible all -a "su - was -c \"id ; echo toto\" "`
-`ansible all -a "su - was -c \"wasadmin list\" "`
-`ansible webservers -a "su - was -c \"wasadmin list\" "`
+- `vi /etc/ansible/hosts`
+- `ansible localhost -a "ls -ltr"`
+- `ansible s00vl9966380 -a "ls -ltr"`
+- `ansible all -a "ls -ltr"`
+- `ansible webservers -a "ls -ltr"`
+- `ansible all -a "date"`
+- `ansible all --become-user=was -a "wasadmin listApp"`
+- `ansible all --become-user=was -a "find /apps -name wasadmin"`
+- `ansible all -a "su - was -c \"id ; echo toto\" "`
+- `ansible all -a "su - was -c \"wasadmin list\" "`
+- `ansible webservers -a "su - was -c \"wasadmin list\" "`
 
 Statut NODEAGENT
 `ansible webservers -a "su - was -c \"ps -ef | grep -i nodeagent | grep -v grep\" "`
