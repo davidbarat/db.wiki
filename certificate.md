@@ -8,9 +8,12 @@ gsk7cmd -cert -receive -file $cert -db $KDB -pw xxx
 gsk7cmd -cert -list -db $KDB -pw xxx
 ```
 
-- `openssl pkcs12 -export  -inkey Poste_MOE_PROD.key -in "MOE_CARD_PROD.cer" -certfile MOE_CARD_PROD.pem -out MOE_CARD_PROD.pfx`
-- `cat  goal_Poste_MOE.key "2014-2044 BNPP Root.cer" MOE_CARD_PROD.cer > MOE_CARD_PROD.pem`
-- `certutil -dump MOE_CARD_PROD.pfx`
+```
+openssl pkcs12 -export  -inkey Poste_MOE_PROD.key -in "MOE_CARD_PROD.cer" -certfile MOE_CARD_PROD.pem -out MOE_CARD_PROD.pfx
+cat  goal_Poste_MOE.key "2014-2044 BNPP Root.cer" MOE_CARD_PROD.cer > MOE_CARD_PROD.pem
+certutil -dump MOE_CARD_PROD.pfx
+```
+
 
 - `openssl req -noout -text -in goal_Poste_MOE.csr`
 - `openssl x509 -text -in MOE_CARD_PROD.pem`
