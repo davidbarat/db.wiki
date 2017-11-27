@@ -1,0 +1,1 @@
+`awk 'NR == 5 , NR == 10 {print NR" : " $0 }' fichier `
