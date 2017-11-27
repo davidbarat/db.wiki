@@ -1,10 +1,12 @@
-- `cert="sfp-assurance.staging.echonet_2016.crt"`
-- `cp /applis/cert/$cert .`
-- `KDB=`ls *kdb``
-- `gsk7cmd -cert -add -file /applis/cert/Root.cer -db $KDB -pw xxx -label "certifroot"`
-- `gsk7cmd -cert -add -file /applis/cert/Applications.cer -db $KDB -pw xxx -label "certifapplications"`
-- `gsk7cmd -cert -receive -file $cert -db $KDB -pw xxx`
-- `gsk7cmd -cert -list -db $KDB -pw xxx`
+ ```
+cert="sfp-assurance.staging.echonet_2016.crt"
+cp /applis/cert/$cert .
+KDB=`ls *kdb`
+gsk7cmd -cert -add -file /applis/cert/Root.cer -db $KDB -pw xxx -label "certifroot"
+gsk7cmd -cert -add -file /applis/cert/Applications.cer -db $KDB -pw xxx -label "certifapplications"
+gsk7cmd -cert -receive -file $cert -db $KDB -pw xxx
+gsk7cmd -cert -list -db $KDB -pw xxx
+```
 
 - `openssl pkcs12 -export  -inkey Poste_MOE_PROD.key -in "MOE_CARD_PROD.cer" -certfile MOE_CARD_PROD.pem -out MOE_CARD_PROD.pfx`
 - `cat  goal_Poste_MOE.key "2014-2044 BNPP Root.cer" MOE_CARD_PROD.cer > MOE_CARD_PROD.pem`
