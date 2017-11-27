@@ -64,23 +64,28 @@ ansible webservers -a "su - was -c \"dmgradmin start\" " -f 20
 http://docs.ansible.com/ansible/latest/intro_adhoc.html
 - Manipulation de fichiers
 copy
-ansible webservers -m copy -a "src=/etc/hosts dest=/tmp/hosts" 
+`ansible webservers -m copy -a "src=/etc/hosts dest=/tmp/hosts"  `
 chmod / chown
+```
 ansible webservers -a "ls -ltr /tmp/hosts"
 ansible webservers -m file -a "dest=/tmp/hosts mode=600 owner=was group=web"
 ansible webservers -a "ls -ltr /tmp/hosts"
+```
 - mkdir
+```
 ansible webservers -m file -a "dest=/tmp/test/ansible mode=755 owner=was group=web state=directory"
 ansible webservers -a "ls -ltrd /tmp/test/ansible"
+```
 - rm recursif
+```
 ansible webservers -m file -a "dest=/tmp/test/ansible state=absent"
 ansible webservers -a "ls -ltrd /tmp/test/ansible"
-
+```
 - Manipulation de package
 - Ensure a package is installed, but don’t update it:
-ansible webservers -m yum -a "name=acme state=present"
+`ansible webservers -m yum -a "name=acme state=present" `
 - Ensure a package is installed to a specific version:
-ansible webservers -m yum -a "name=acme-1.5 state=present"
+` ansible webservers -m yum -a "name=acme-1.5 state=present" `
 - Ensure a package is at the latest version:
 ansible webservers -m yum -a "name=acme state=latest"
 - Ensure a package is not installed:
