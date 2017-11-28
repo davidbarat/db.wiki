@@ -1,1 +1,1 @@
-diskutil list
+`diskutil list`
