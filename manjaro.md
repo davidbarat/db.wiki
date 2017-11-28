@@ -1,1 +1,1 @@
-dsqsd
+`pacman-mirrors - f 0 && sudo pacman -Syy`
