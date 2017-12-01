@@ -10,6 +10,8 @@ gsk7cmd -cert -list -db $KDB -pw xxx
 
 ```
 openssl req -new -newkey rsa:2048 -nodes -out Poste_MOE_PROD.csr -keyout Poste_MOE_PROD.key -subj "/C=FR/ST=PARIS/L=PARIS/O=SBNP PARIBAS, Inc /OU=IS /CN="MOE_CARD_PROD""
+openssl pkcs12 -export -in “Nom_du_certificat” -inkey “Nom_du KEY” -out “Nom_du_PFX”
+
 certutil -dump MOE_CARD_PROD.pfx
 ```
 
