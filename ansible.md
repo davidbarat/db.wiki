@@ -1,5 +1,7 @@
 https://www.ansible.com
 
+http://docs.ansible.com/ansible/latest/modules_by_category.html
+
 ## FILES :
  ```    
  /etc/ansible/hosts 		Default inventory file
