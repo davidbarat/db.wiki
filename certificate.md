@@ -29,3 +29,12 @@ openssl x509 -text -in MOE_CARD_PROD.pem
 openssl req -new -newkey rsa:2048 -nodes -out Poste_MOE_PROD.csr -keyout Poste_MOE_PROD.key -subj "/C=FR/ST=Ile de France/L=Paris/O=BNP PARIBAS SA/OU=IS /CN="MOE_CARD_PROD""
 openssl req -new -newkey rsa:2048 -nodes -out dst_PROD.csr -keyout dst_PROD.key -subj "/C=FR/ST=Ile de France/L=Paris/O=BNP PARIBAS SA/OU=IS /CN="DST_PROD""
 ```
+
+```
+cd /apps/WebSphere85/AppServer/java_1.7.1_64/jre/lib/security
+keytool -import -v -trustcacerts -alias Group_label -file Group.cer -keystore cacerts
+keytool -import -v -trustcacerts -alias Application_label -file Application.cer -keystore cacerts
+keytool -import -v -trustcacerts -alias Root_label -file Root.cer -keystore cacerts
+keytool -import -v -trustcacerts -alias Applications-SHA256_label -file Applications.cer -keystore cacerts
+keytool -list  -keystore cacerts | grep label 
+```
