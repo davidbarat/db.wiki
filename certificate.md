@@ -38,3 +38,9 @@ keytool -import -v -trustcacerts -alias Root_label -file Root.cer -keystore cace
 keytool -import -v -trustcacerts -alias Applications-SHA256_label -file Applications.cer -keystore cacerts
 keytool -list  -keystore cacerts | grep label 
 ```
+
+```
+/apps/WebSphere/profiles61/dmgr/config/cells/parva2410555Network
+gsk7cmd  -cert -add -file Root.cer -db trust.p12 -pw WebAS -label Root_label
+gsk7cmd  -cert -add -file Applications.cer -db trust.p12 -pw WebAS -label Applications_label 
+```
