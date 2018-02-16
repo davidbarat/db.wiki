@@ -21,8 +21,8 @@ Notes :
 	Il est possible d’utiliser un serveur en mode SAAS
 ```
 2.	Installation du backend instanna
--	Executer la commande suivante en root curl -o setup_product.sh https://setup.instana.io/product && chmod 700 ./setup_product.sh && ./setup_product.sh -a -WWveZTdSd6rsIwDZFkstw
--	Éditer le fichier de config /etc/instana/settings.yaml comme suit
+-Executer la commande suivante en root curl -o setup_product.sh https://setup.instana.io/product && chmod 700 ./setup_product.sh && ./setup_product.sh -a -WWveZTdSd6rsIwDZFkstw
+-Éditer le fichier de config /etc/instana/settings.yaml comme suit
 ```
 keys: # Required
     agent: "-WWveZTdSd6rsIwDZFkstw" # (string) Your assigned agent key. This key will be the identifier under which the acceptor package will accept traffic from sending instana agents.
@@ -39,9 +39,9 @@ keys: # Required
 
 3.	Installation des agents
 Pour chaque serveur de l’env de dev exécuter en root la commande suivante
-
+```
 curl -o setup_agent.sh https://setup.instana.io/agent && chmod 700 ./setup_agent.sh && ./setup_agent.sh -a -WWveZTdSd6rsIwDZFkstw -e {DNS_Serveur_A_Installer_ci-dessus}:1444
-
+```
 -	Démarrer l’agent comme suit systemctl start instana-agent.service
 
 4.	Documentation
