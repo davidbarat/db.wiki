@@ -1,0 +1,16 @@
+```
+exploit@luslswh24:~/outils$ ls
+jdk-10
+
+docker cp jdk-10/ CONTAINER ID:/
+
+docker exec -it id bash
+cd /jdk-10/bin
+chmod +x jstatck jmap
+
+./jstack 1 > /threadDump.tdump
+./jmap -dump:live,file=/heapDump.hprof 1
+
+docker cp CONTAINER ID:/threadDump.tdump .
+docker cp CONTAINER ID:/heapDump.hprof .
+```
