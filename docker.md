@@ -14,5 +14,16 @@ chmod +x jstatck jmap
 docker cp CONTAINER ID:/threadDump.tdump .
 docker cp CONTAINER ID:/heapDump.hprof .
 
-docker volume create --driver=vsphere --name=CHATBOT-DEV-DICT@DOC_01_967 -o size=1gb -o attach-as=persistent  
+docker volume create --driver=vsphere --name=CHATBOT-DEV-DICT@DOC_01_967 -o size=1gb -o attach-as=persistent
+
+
+Installation de Portainer 
+
+docker service create \
+    --name portainer \
+    --publish 9000:9000 \
+    --constraint 'node.role == manager' \
+    --mount type=bind,src=//var/run/docker.sock,dst=/var/run/docker.sock \
+    portainer/portainer \
+    -H unix:///var/run/docker.sock
 ```
