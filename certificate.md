@@ -44,3 +44,8 @@ keytool -list  -keystore cacerts | grep label
 gsk7cmd  -cert -add -file Root.cer -db trust.p12 -pw WebAS -label Root_label
 gsk7cmd  -cert -add -file Applications.cer -db trust.p12 -pw WebAS -label Applications_label 
 ```
+
+```
+openssl pkcs12 -in certname.pfx -nocerts -out key.pem -nodes
+openssl pkcs12 -in domain.name.pfx -nocerts -nodes -out domain.name.key
+```
